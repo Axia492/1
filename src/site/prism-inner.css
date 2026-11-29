@@ -1,0 +1,143 @@
+[data-optic-anchor],
+[data-optic-continuation] {
+  position: relative;
+  isolation: isolate;
+}
+
+.inner-optics {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse 43% 78% at 88% 36%,
+    #31334f 0%, #231932a6 40%, transparent 78%);
+}
+
+.inner-prism {
+  position: absolute;
+  top: 0;
+  right: max(2%, calc((100% - 1370px) / 2));
+  display: block;
+  width: min(62%, 730px);
+  height: min(100%, 390px);
+  opacity: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 49% 54% at 58% 48%, black 37%, transparent 86%);
+}
+
+.inner-prism.is-rendered {
+  opacity: 1;
+}
+
+[data-optic-anchor="register"] .inner-optics {
+  background:
+    radial-gradient(ellipse 15% 14% at 85% 41%, #cbd8f830, transparent 96%),
+    radial-gradient(ellipse 31% 65% at 85% 46%, #46366062, transparent 96%);
+}
+
+[data-optic-anchor="signup"] > .inner-optics {
+  height: clamp(144px, 19vw, 214px);
+  mask-image: linear-gradient(270deg, transparent, black 15%);
+  background:
+    radial-gradient(ellipse 24% 70% at 80% 18%, #607bb330, transparent 96%),
+    radial-gradient(ellipse 25% 68% at 92% 48%, #8152ae26, transparent 96%);
+}
+
+[data-optic-continuation] .inner-optics {
+  height: min(77%, 410px);
+  background: none;
+}
+
+[data-optic-continuation] .inner-optics::before {
+  position: absolute;
+  inset: 0 -55px;
+  content: "";
+  opacity: var(--spill-power, .8);
+  transform: translateX(var(--spill-shift, 0px));
+  background:
+    radial-gradient(ellipse 38% 46% at 86% 25%, #9c74d930, transparent 100%),
+    radial-gradient(ellipse 29% 33% at 72% 42%, #d6c3e850, transparent 100%);
+}
+
+[data-optic-continuation="courses"] .inner-optics::before {
+  background:
+    radial-gradient(ellipse 37% 50% at 14% 27%, #86b6df39, transparent 100%),
+    radial-gradient(ellipse 36% 43% at 86% 16%, #b986dd4a, transparent 100%),
+    radial-gradient(ellipse 55% 48% at 52% 16%, #e1d2ef42, transparent 100%);
+}
+
+#course-groups[data-optic-anchor]::after {
+  position: absolute;
+  z-index: -1;
+  top: -15px;
+  right: 0;
+  width: 52%;
+  height: 57px;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 49% 47% at 89% 52%, #8258bf2c, transparent 100%),
+    radial-gradient(ellipse 48% 45% at 65% 35%, #66a1db30, transparent 100%);
+}
+
+@media (max-width: 760px) {
+  .inner-prism {
+    right: 0;
+    width: min(56%, 300px);
+    height: min(98%, 230px);
+    mask-image: radial-gradient(ellipse 48% 53% at 59% 45%, black 38%, transparent 84%);
+  }
+
+  .inner-prism.is-rendered {
+    opacity: .75;
+  }
+
+  [data-optic-anchor="register"] .inner-optics {
+    background:
+      radial-gradient(ellipse 31% 11% at 89% 16%, #cbd8f82c, transparent 96%),
+      radial-gradient(ellipse 57% 43% at 92% 25%, #46366072, transparent 96%);
+  }
+}
+
+.quiet-prism {
+  position: absolute;
+  top: 6%;
+  right: max(3%, calc((100% - 1200px) / 2));
+  width: min(34%, 440px);
+  height: min(77%, 240px);
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 51% 53% at 57% 45%, black 32%, transparent 84%);
+}
+
+.quiet-prism.is-rendered {
+  opacity: .76;
+}
+
+[data-optic-anchor="signup"] .quiet-prism {
+  top: 6%;
+  right: 0;
+  width: min(40%, 400px);
+  height: 93%;
+}
+
+@media (max-width: 760px) {
+  .quiet-prism {
+    top: 1%;
+    right: 0;
+    width: min(50%, 215px);
+    height: min(68%, 150px);
+  }
+
+  .quiet-prism.is-rendered {
+    opacity: .58;
+  }
+
+  [data-optic-anchor="signup"] .quiet-prism {
+    top: 5%;
+    width: min(56%, 215px);
+    height: 90%;
+  }
+}

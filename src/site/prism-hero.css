@@ -1,0 +1,117 @@
+.home-page .hero {
+  isolation: isolate;
+}
+
+.prism-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 38%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.prism-canvas,
+.prism-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.prism-canvas {
+  opacity: 0;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 19%, #000 89%, transparent),
+    linear-gradient(0deg, transparent, #000 15%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+
+.prism-art--rendered .prism-canvas {
+  opacity: 1;
+}
+
+.prism-art--rendered .prism-fallback {
+  visibility: hidden;
+}
+
+.prism-fallback {
+  background: radial-gradient(ellipse at 56% 48%, #7f36c94a, transparent 52%);
+}
+
+.prism-fallback::before,
+.prism-fallback::after {
+  content: "";
+  position: absolute;
+  inset: 15% 8% 12%;
+}
+
+.prism-fallback::before {
+  background:
+    linear-gradient(151deg, transparent 45%, #e4bdffad 46%, #6e2db2 47%, transparent 68%),
+    linear-gradient(120deg, #24143c 27%, #824fcabf 64%, #442271 79%);
+  clip-path: polygon(4% 86%, 27% 51%, 76% 23%, 98% 11%, 76% 49%, 37% 77%);
+}
+
+.prism-fallback::after {
+  background:
+    linear-gradient(25deg, #36204f 23%, #a268e2a6 44%, #e6d2ffca 45%, #5b32928c 46%, #43256a 72%);
+  clip-path: polygon(12% 14%, 46% 27%, 74% 53%, 98% 80%, 61% 74%, 28% 47%);
+  opacity: .74;
+}
+
+.home-page .hack-visual {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 88% 8%, #301841, transparent 78%), var(--black);
+}
+
+.prism-poster {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc(.62 + var(--prism-handoff, 0) * .38);
+  background: radial-gradient(ellipse at 73% 43%, #934ed230, transparent 52%);
+}
+
+.prism-poster::before,
+.prism-poster::after {
+  content: "";
+  position: absolute;
+  inset: -28% -24% -20% 22%;
+}
+
+.prism-poster::before {
+  background: linear-gradient(128deg, #271635 29%, #9a60da 50%, #d3aaff 51%, #4b2b66 52%, #1c112c 71%);
+  clip-path: polygon(1% 82%, 37% 37%, 88% 7%, 69% 39%, 45% 63%);
+}
+
+.prism-poster::after {
+  background: linear-gradient(33deg, #110c1a 23%, #5b3679 42%, #a77cdc 48%, #2f1a44 50%, transparent 66%);
+  clip-path: polygon(22% 18%, 65% 37%, 96% 74%, 63% 65%, 38% 46%);
+  opacity: .75;
+}
+
+.prism-poster-topic {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(100% + 8px);
+  color: #e5c9ff;
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 1050px) {
+  .prism-art {
+    inset-inline-start: 40%;
+  }
+}
+
+@media (max-width: 760px) {
+  .prism-art {
+    inset: auto 0 clamp(64px, 12.5%, 88px) 36%;
+    height: clamp(148px, 44vw, 270px);
+  }
+}
