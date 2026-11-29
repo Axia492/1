@@ -14,9 +14,9 @@
 .home-page .hero h1 {
   margin-left: 0;
   font-size: clamp(82px, 9.5vw, 138px);
-  font-weight: 900;
+  font-weight: var(--festival-display-weight);
   line-height: 1;
-  letter-spacing: -.035em;
+  letter-spacing: var(--festival-heading-tracking);
 }
 
 .hero-edition {
@@ -42,7 +42,7 @@
 
 .hero-title-festival {
   white-space: nowrap;
-  color: #e3d8ff;
+  color: var(--festival-title-tint);
   letter-spacing: -.032em;
 }
 
@@ -53,12 +53,12 @@
   gap: 4px 14px;
   margin-top: 24px;
   color: var(--white);
-  font: 700 clamp(22px, 2vw, 28px)/1.3 Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 700 clamp(22px, 2vw, 28px)/1.3 var(--festival-display);
   letter-spacing: -.025em;
 }
 
 .hero-subtitle [lang] {
-  color: #c7b4eb;
+  color: var(--festival-caption-tint);
   font-size: .58em;
   letter-spacing: .015em;
 }
@@ -83,7 +83,7 @@
 .home-page .hero-event strong {
   font: 800 20px/1.3 Arial, sans-serif;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.035em;
+  letter-spacing: var(--festival-heading-tracking);
 }
 
 .home-page .hero-desc {
@@ -101,9 +101,9 @@
 .home-page .section-heading h2,
 .home-page .faq-layout h2 {
   font-size: 44px;
-  font-weight: 800;
+  font-weight: var(--festival-heading-weight);
   line-height: 46.8px;
-  letter-spacing: -.035em;
+  letter-spacing: var(--festival-heading-tracking);
 }
 
 .home-page .section-heading .eyebrow {
@@ -121,14 +121,14 @@
 
 .home-page .hack-date {
   font-variant-numeric: tabular-nums;
-  font-weight: 800;
+  font-weight: var(--festival-heading-weight);
 }
 
 .home-page .hack-info h3,
 .home-page .course-card h3,
 .home-page .timeline-row h3 {
-  font-weight: 800;
-  letter-spacing: -.04em;
+  font-weight: var(--festival-heading-weight);
+  letter-spacing: var(--festival-card-tracking);
 }
 
 .home-page .course-grid .card-top .mono {
@@ -161,7 +161,7 @@
 
 .home-page .manifesto h2 {
   font-size: 30px;
-  font-weight: 800;
+  font-weight: var(--festival-heading-weight);
   line-height: 41.6px;
   letter-spacing: -.045em;
 }
@@ -194,13 +194,13 @@
 
 .home-page .footer h3 {
   font-size: 30px;
-  font-weight: 800;
+  font-weight: var(--festival-heading-weight);
   line-height: 37.95px;
   letter-spacing: -.055em;
 }
 
 .home-page .footer .english {
-  color: #c7b4eb;
+  color: var(--festival-caption-tint);
   font: 700 16px/2.37 Arial, sans-serif;
 }
 
@@ -336,97 +336,4 @@
   .home-page .timeline-section .section-heading {
     padding-bottom: 62.8px;
   }
-}
-
-.home-page .course-detail-scrim {
-  position: fixed;
-  inset: 0;
-  background: #030408d9;
-  backdrop-filter: blur(7px);
-  pointer-events: none;
-  z-index: 60;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 280ms ease, visibility 0s 280ms;
-}
-
-.home-page #course-dialog[open] + .course-detail-scrim {
-  visibility: visible;
-  opacity: 1;
-  transition-delay: 0s;
-}
-
-.home-page #course-dialog::backdrop {
-  background: transparent;
-  backdrop-filter: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-page .course-detail-scrim {
-    transition: none;
-  }
-}
-
-.home-page .course-card-parked {
-  visibility: hidden;
-}
-
-.home-page .course-card-morph:not(.course-card-parked),
-.home-page #course-dialog.course-dialog-morph[open] {
-  view-transition-name: course-detail-panel;
-}
-
-.home-page .course-card-morph:not(.course-card-parked) h3,
-.home-page #course-dialog.course-dialog-morph[open] #dialog-title {
-  width: fit-content;
-  view-transition-name: course-detail-title;
-}
-
-::view-transition-group(course-detail-panel),
-::view-transition-group(course-detail-title) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(.22, .74, .25, 1);
-}
-
-::view-transition-group(course-detail-panel) {
-  z-index: 1;
-  overflow: clip;
-  background: #f5f6fb;
-}
-
-::view-transition-group(course-detail-title) {
-  z-index: 2;
-}
-
-::view-transition-old(course-detail-panel),
-::view-transition-new(course-detail-panel),
-::view-transition-old(course-detail-title),
-::view-transition-new(course-detail-title) {
-  width: 100%;
-  height: 100%;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(course-detail-panel) {
-  animation: course-view-out 135ms ease-in both;
-}
-
-::view-transition-new(course-detail-panel) {
-  animation: course-view-in 250ms ease-out 110ms both;
-}
-
-::view-transition-old(course-detail-title) {
-  animation: course-view-out 85ms ease-in 170ms both;
-}
-
-::view-transition-new(course-detail-title) {
-  animation: course-view-in 140ms ease-out 205ms both;
-}
-
-@keyframes course-view-out {
-  to { opacity: 0; }
-}
-
-@keyframes course-view-in {
-  from { opacity: 0; }
 }

@@ -12,7 +12,9 @@
     ['hackathon:register', 'white'],
     ['register:hackathon', 'white'],
     ['index:signup', 'split'],
+    ['index:signup#course-groups', 'split'],
     ['courses:signup', 'split'],
+    ['courses:signup#course-groups', 'split'],
     ['hackathon:signup', 'split'],
     ['register:signup#course-groups', 'split'],
   ]);
@@ -45,6 +47,17 @@
     };
   }
 
+  function morphCourseGroup(transition, element) {
+    const root = document.documentElement;
+    root.classList.add('course-group-route');
+    element.classList.add('course-group-morph');
+    const cleanup = () => {
+      root.classList.remove('course-group-route');
+      element.classList.remove('course-group-morph');
+    };
+    transition.finished.then(cleanup, cleanup);
+  }
+
   document.addEventListener('click', event => {
     departure = undefined;
     if (motion.matches || event.defaultPrevented || event.button !== 0 ||
@@ -56,15 +69,16 @@
     let color = route(from, to);
     if (!color) return;
 
-    const dialogCode = link.closest('#course-dialog')?.querySelector('#dialog-code')?.textContent;
-    const course = dialogCode && window.FESTIVAL?.courses.find(item => dialogCode.startsWith(item.code + ' / '));
-    if (page(to) === 'signup' && ['video', 'brand'].includes(course?.direction)) color = course.direction;
+    const direction = link.dataset.courseGroupLink;
+    const group = page(to) === 'signup' && to.hash === '#course-groups' &&
+      ['video', 'brand'].includes(direction) ? direction : null;
+    if (group) color = group;
 
     const prism = link.closest('.hero-actions') && document.querySelector('.hero .prism-art');
     const art = prism?.getBoundingClientRect();
     const fromPrism = art && art.width && art.bottom > 32 && art.top < innerHeight - 32;
     const point = fromPrism ? position(prism, .72, .58) : position(link, .88, .5);
-    departure = { from: from.href, to: to.href, color, point };
+    departure = { from: from.href, to: to.href, color, point, group, link };
   }, true);
 
   window.addEventListener('pageswap', event => {
@@ -78,14 +92,15 @@
       return;
     }
 
-    const { from, to, color, point } = departure;
+    const { from, to, color, point, group, link } = departure;
     departure = undefined;
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify({ from, to, color }));
+      sessionStorage.setItem(storageKey, JSON.stringify({ from, to, color, group }));
     } catch {
       transition.skipTransition();
       return;
     }
+    if (group) morphCourseGroup(transition, link);
     const pulse = pulseAt(point, color);
     transition.finished.then(() => pulse.remove(), () => pulse.remove());
   });
@@ -118,9 +133,19 @@
       transition.skipTransition();
       return;
     }
+    const groupTitle = anchor.id === 'course-groups' &&
+      ['video', 'brand'].includes(packet.group) && anchor.querySelector('[data-course-group-title]');
+    let groupCode;
+    if (groupTitle) {
+      anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+      morphCourseGroup(transition, groupTitle);
+      const groupPanel = document.querySelector('[data-course-group-panel]');
+      groupCode = groupPanel?.querySelector('[data-course-group="' + packet.group + '"] .gimg');
+    }
     const stage = anchor.querySelector('.inner-prism');
     const heading = anchor.matches('.wrap') ? anchor.querySelector('h1') : null;
-    const point = stage ? position(stage, .64, .46)
+    const point = groupCode ? position(groupCode, packet.group === 'video' ? -.22 : 1.22, .14)
+      : stage ? position(stage, .64, .46)
       : heading ? position(heading, packet.color === 'video' ? .70 : .88, .5)
       : position(anchor, .87, anchor.id === 'course-groups' ? .5 : .41);
     if (anchor.id === 'course-groups') point.y = Math.max(38, point.y);

@@ -79,3 +79,163 @@
   39% { opacity: .88; }
   100% { opacity: 0; }
 }
+
+.course-detail-scrim {
+  position: fixed;
+  inset: 0;
+  background: #030408d9;
+  backdrop-filter: blur(7px);
+  pointer-events: none;
+  z-index: 60;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 280ms ease, visibility 0s 280ms;
+}
+
+#course-dialog[open] + .course-detail-scrim {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+:is(.home-page, .courses-page) #course-dialog::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-detail-scrim {
+    transition: none;
+  }
+}
+
+.course-card-parked {
+  visibility: hidden;
+}
+
+.course-card-morph:not(.course-card-parked),
+#course-dialog.course-dialog-morph[open] {
+  view-transition-name: course-detail-panel;
+}
+
+.course-card-morph:not(.course-card-parked) h3,
+#course-dialog.course-dialog-morph[open] #dialog-title {
+  width: fit-content;
+  view-transition-name: course-detail-title;
+}
+
+::view-transition-group(course-detail-panel),
+::view-transition-group(course-detail-title) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(.22, .74, .25, 1);
+}
+
+::view-transition-group(course-detail-panel) {
+  z-index: 1;
+  overflow: clip;
+}
+
+::view-transition-group(course-detail-title) {
+  z-index: 2;
+}
+
+::view-transition-old(course-detail-panel),
+::view-transition-new(course-detail-panel),
+::view-transition-old(course-detail-title),
+::view-transition-new(course-detail-title) {
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(course-detail-panel) {
+  animation: course-view-out 135ms ease-in both;
+}
+
+::view-transition-new(course-detail-panel) {
+  animation: course-view-in 220ms ease-out 175ms both;
+}
+
+::view-transition-old(course-detail-title) {
+  animation: course-view-out 85ms ease-in 170ms both;
+}
+
+::view-transition-new(course-detail-title) {
+  animation: course-view-in 140ms ease-out 205ms both;
+}
+
+@keyframes course-view-out {
+  to { opacity: 0; }
+}
+
+@keyframes course-view-in {
+  from { opacity: 0; }
+}
+
+:root.course-group-route {
+  view-transition-name: root;
+}
+
+.course-group-morph {
+  view-transition-name: course-group-title;
+}
+
+#course-groups:focus-visible {
+  outline: none;
+}
+
+#course-groups:focus-visible [data-course-group-title] {
+  text-decoration: underline 2px var(--purple);
+  text-underline-offset: .2em;
+}
+
+:root.course-group-route::view-transition-group(root) {
+  animation-duration: 160ms;
+}
+
+:root.course-group-route::view-transition-old(root) {
+  z-index: 1;
+  animation: course-view-out 160ms ease-out both;
+  mix-blend-mode: normal;
+}
+
+:root.course-group-route::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root.course-group-route .prism-pulse::before {
+  background:
+    radial-gradient(ellipse 44% 12% at 50% 50%, rgb(var(--light) / .63), transparent 100%),
+    radial-gradient(ellipse 43% 28% at 50% 50%, rgb(var(--halo) / .55), transparent 100%);
+}
+
+:root.course-group-route::view-transition-group(prism-pulse) {
+  animation-duration: 360ms;
+}
+
+:root.course-group-route::view-transition-new(prism-pulse) {
+  animation-duration: 360ms;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(course-group-title) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(.22, .74, .25, 1);
+  z-index: 2;
+}
+
+::view-transition-old(course-group-title),
+::view-transition-new(course-group-title) {
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(course-group-title) {
+  animation: course-view-out 120ms ease-in 55ms both;
+}
+
+::view-transition-new(course-group-title) {
+  animation: course-view-in 210ms ease-out 100ms both;
+}

@@ -1,0 +1,103 @@
+.prism-cursor {
+  position: fixed;
+  z-index: 55;
+  inset: 0 auto auto 0;
+  width: 104px;
+  height: 66px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+  will-change: transform;
+}
+
+.prism-cursor--visible {
+  opacity: 1;
+}
+
+.prism-cursor__glass,
+.prism-cursor__light,
+.prism-cursor canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.prism-cursor__glass {
+  filter: drop-shadow(0 2px 2px rgb(32 17 57 / .49));
+  transform: scale(var(--glass-scale, 1));
+}
+
+.prism-cursor__glass::before,
+.prism-cursor__glass::after {
+  position: absolute;
+  top: 23px;
+  width: 34px;
+  height: 21px;
+  content: "";
+  background-size: 155% 100%;
+  background-position: var(--fallback-sheen, 52%) center;
+}
+
+.prism-cursor__glass::before {
+  right: 50%;
+  background-image:
+    linear-gradient(153deg, transparent 48%, rgb(46 27 83 / .55) 49%, transparent 55%),
+    linear-gradient(18deg, #7a679a 5%, #ac9bce 40%, #f5efff 48%, #c1b8f1 52%, #564574 54%, #c2dbec 76%);
+  clip-path: polygon(0 9%, 66% 22%, 100% 70%, 75% 94%, 36% 72%);
+  transform-origin: 94% 66%;
+  transform: translate(calc(-1 * var(--wing-gap, 2px)), var(--lead-lift, 0px)) perspective(84px) rotateY(var(--lead-turn, -21deg)) rotateZ(var(--lead-roll, 13deg));
+}
+
+.prism-cursor__glass::after {
+  left: calc(50% + 1px);
+  background-image:
+    linear-gradient(21deg, transparent 62%, rgb(55 33 87 / .51) 63%, transparent 70%),
+    linear-gradient(150deg, #edf2ff 10%, #8f9ccc 35%, #e4dae9 45%, #fff 48%, #695c9e 51%, #9ac0dd 76%);
+  clip-path: polygon(0 72%, 31% 24%, 100% 5%, 78% 60%, 27% 92%);
+  transform-origin: 6% 66%;
+  transform: translate(var(--wing-gap, 2px), var(--peer-lift, 0px)) perspective(84px) rotateY(var(--peer-turn, 24deg)) rotateZ(var(--peer-roll, -16deg));
+}
+
+.prism-cursor canvas {
+  opacity: 0;
+}
+
+.prism-cursor--rendered canvas {
+  opacity: 1;
+}
+
+.prism-cursor--rendered .prism-cursor__glass::before,
+.prism-cursor--rendered .prism-cursor__glass::after {
+  content: none;
+}
+
+.prism-cursor__light {
+  opacity: var(--light-power, 0);
+}
+
+.prism-cursor__light::before,
+.prism-cursor__light::after {
+  position: absolute;
+  inset: 14px 0 12px;
+  content: "";
+}
+
+.prism-cursor__light::before {
+  background: radial-gradient(ellipse 45% 20% at 48% 65%, rgb(48 28 80 / .42), transparent);
+  transform: translateX(var(--light-shift, 0px)) skewX(-21deg) scaleX(var(--light-spread, 1));
+}
+
+.prism-cursor__light::after {
+  background:
+    radial-gradient(ellipse 45% 4% at 49% 53%, rgb(240 240 255 / .95), transparent),
+    radial-gradient(ellipse 43% 11% at 49% 60%, rgb(148 104 230 / .79), transparent),
+    radial-gradient(ellipse 41% 9% at 56% 47%, rgb(94 153 232 / .85), transparent);
+  transform: translateX(var(--light-shift, 0px)) rotate(var(--light-angle, -7deg)) scaleX(var(--light-spread, 1));
+}
+
+@media (prefers-reduced-motion: reduce), (any-hover: none) {
+  .prism-cursor {
+    display: none;
+  }
+}

@@ -1,0 +1,175 @@
+:root {
+  --festival-display: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --festival-display-weight: 900;
+  --festival-heading-weight: 800;
+  --festival-heading-tracking: -.035em;
+  --festival-card-tracking: -.04em;
+  --festival-title-tint: #e3d8ff;
+  --festival-caption-tint: #c7b4eb;
+}
+
+.festival-title {
+  font-family: var(--festival-display);
+  font-weight: var(--festival-display-weight);
+  letter-spacing: var(--festival-heading-tracking);
+}
+
+.festival-title-accent {
+  display: inline-block;
+  color: var(--festival-title-tint);
+}
+
+:is(.courses-page, .hackathon-page) .page-intro h1 {
+  font-size: 66px;
+  line-height: 70px;
+}
+
+:is(.courses-page, .hackathon-page, .registration-page) :is(.page-intro, .form-hero) .eyebrow {
+  color: var(--festival-caption-tint);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+:is(.courses-page, .hackathon-page) :is(.section-heading, .faq-layout) h2 {
+  font-size: 44px;
+  font-weight: var(--festival-heading-weight);
+  line-height: 46.8px;
+  letter-spacing: var(--festival-heading-tracking);
+}
+
+:is(.courses-page, .hackathon-page) .section .eyebrow {
+  font-family: var(--festival-display);
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+:is(.courses-page, .hackathon-page) :is(.section-index, .timeline-date, .timeline-type) {
+  font-family: var(--festival-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+
+:is(.courses-page, .hackathon-page) .hack-date,
+.courses-page .course-card .card-date {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--festival-heading-weight);
+}
+
+:is(.courses-page, .hackathon-page) :is(.hack-info, .course-card, .timeline-row, .track, .enroll-box) h3,
+:is(.courses-page, .hackathon-page) .course-highlights h2,
+:is(.courses-page, .hackathon-page) .dialog-head h2,
+.registration-page :is(.form-section legend, .member-card h3, .success-card h2, .form-section h2),
+.signup-page :is(#hackathon-signup h2, .group-section-title, .gtext h3, .notes h3) {
+  font-weight: var(--festival-heading-weight);
+  letter-spacing: var(--festival-card-tracking);
+}
+
+.courses-page .course-tag {
+  background: transparent;
+  color: #543580;
+  padding-inline: 0;
+  font-weight: 700;
+}
+
+.courses-page .brand-course .course-tag {
+  color: #355875;
+}
+
+.courses-page .course-grid .card-top .mono {
+  font-family: var(--festival-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+:is(.courses-page, .hackathon-page) .faq-layout summary,
+.registration-page .field {
+  font-weight: 700;
+}
+
+:is(.courses-page, .hackathon-page, .registration-page) .footer h3 {
+  font-size: 30px;
+  font-weight: var(--festival-heading-weight);
+  line-height: 37.95px;
+  letter-spacing: -.055em;
+}
+
+:is(.courses-page, .hackathon-page, .registration-page) .footer .english {
+  color: var(--festival-caption-tint);
+  font: 700 16px/37.95px var(--festival-display);
+}
+
+.registration-page .form-hero h1 {
+  font-size: clamp(32px, 5.5vw, 66px);
+  line-height: clamp(52.8px, 8.25vw, 95.7px);
+}
+
+.registration-page .form-meta,
+.signup-page :is(.meta, .gid) {
+  font-family: var(--festival-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.registration-page .form-meta,
+.signup-page .card .meta {
+  font-weight: 700;
+}
+
+.registration-page .form-section legend b {
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.signup-page {
+  --festival-title-tint: #543580;
+}
+
+.signup-page .kicker {
+  color: var(--festival-title-tint);
+  font-family: var(--festival-display);
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.signup-page .festival-title {
+  font-size: clamp(26px, 4.5vw, 46px);
+  line-height: clamp(41.6px, 6.4vw, 64px);
+}
+
+.signup-page :is(#hackathon-signup > h2, .group-section-title) {
+  font-size: clamp(27px, 3.5vw, 36px);
+  line-height: 41.6px;
+}
+
+.signup-page .card .tag {
+  padding-inline: 0;
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--festival-title-tint) !important;
+}
+
+@media (max-width: 760px) {
+  :is(.courses-page, .hackathon-page) .page-intro h1 {
+    font-size: 38px;
+    line-height: 47.5px;
+  }
+
+  .registration-page .form-hero h1 {
+    letter-spacing: normal;
+  }
+
+  :is(.courses-page, .hackathon-page) :is(.section-heading, .faq-layout) h2 {
+    font-size: clamp(28px, 6.8vw, 34px);
+    line-height: 36.4px;
+  }
+
+  :is(.courses-page, .hackathon-page, .registration-page) .footer h3 {
+    font-size: 26px;
+    line-height: 34.65px;
+  }
+
+  :is(.courses-page, .hackathon-page, .registration-page) .footer .english {
+    line-height: 34.65px;
+  }
+}
