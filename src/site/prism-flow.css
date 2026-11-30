@@ -4,11 +4,11 @@
 }
 
 .home-page [data-prism-scene="hackathon"] {
-  background: linear-gradient(160deg, #dcd0ee, #e6ddf1 66%);
+  background: linear-gradient(160deg, #080a15, #101025 66%);
 }
 
 .home-page [data-prism-scene="courses"] {
-  background: linear-gradient(180deg, #e6ddf1, #e0d8ed 58%, #d9cee9);
+  background: linear-gradient(180deg, #050711, #101027 100%);
 }
 
 .home-page [data-prism-scene="interlude"] {
@@ -16,11 +16,11 @@
 }
 
 .home-page [data-prism-scene="calendar"] {
-  background: linear-gradient(156deg, #d6cee7, #e0daeb 68%);
+  background: linear-gradient(156deg, #080b17, #101229 68%);
 }
 
 .home-page [data-prism-scene="faq"] {
-  background: linear-gradient(180deg, #e0daeb, #e9e1f0 78%);
+  background: linear-gradient(180deg, #090b18, #141128 78%);
 }
 
 .home-page [data-prism-scene="footer"] {
@@ -40,6 +40,12 @@
 
 .prism-flow-fade {
   mask-image: linear-gradient(#000 57%, transparent);
+}
+
+[data-prism-scene="courses"] .prism-flow-canvas,
+[data-prism-scene="hackathon"] .prism-flow-canvas,
+[data-prism-scene="calendar"] .prism-flow-canvas {
+  opacity: .68;
 }
 
 [data-prism-scene="interlude"] .prism-flow-canvas {

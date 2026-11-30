@@ -63,7 +63,7 @@
 
 .home-page .hack-visual {
   isolation: isolate;
-  background: radial-gradient(ellipse at 88% 8%, #301841, transparent 78%), var(--black);
+  background: radial-gradient(ellipse at 88% 8%, #301841, transparent 78%), var(--bg);
 }
 
 .prism-poster {
@@ -111,7 +111,7 @@
 
 @media (max-width: 760px) {
   .prism-art {
-    inset: auto 0 clamp(64px, 12.5%, 88px) 36%;
+    inset: auto 0 17px 36%;
     height: clamp(148px, 44vw, 270px);
   }
 }

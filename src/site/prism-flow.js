@@ -5,14 +5,14 @@ import { drawRelay, makeRelayPaths } from './prism-relay.js?v=2'
 
 const scenes = {
   hackathon: {
-    x: .70, size: .53, dark: 0, lightAngle: -.25, offsetY: 28,
+    x: .70, size: .53, dark: 1, lightAngle: -.25, offsetY: 28,
     compact: { x: .66, y: .22, size: .25 },
-    wall: ['#e3daef', '#d6cbe7', '#9b88b6'],
+    wall: ['#080a15', '#111024', '#30204a'],
   },
   courses: {
-    x: .72, size: .57, dark: 0, lightAngle: -.30, offsetY: 19,
+    x: .72, size: .57, dark: 1, lightAngle: -.30, offsetY: 19,
     compact: { x: .70, y: .17, size: .27 },
-    wall: ['#e6ddf0', '#d4cce4', '#9a90bc'],
+    wall: ['#050711', '#100f23', '#252247'],
   },
   interlude: {
     x: .50, size: .83, dark: 1, lightAngle: -.37, offsetY: 9,
@@ -20,14 +20,14 @@ const scenes = {
     wall: ['#22162f', '#0c0b17', '#352258'],
   },
   calendar: {
-    x: .75, size: .55, dark: 0, lightAngle: .15, offsetY: 28,
+    x: .75, size: .55, dark: 1, lightAngle: .15, offsetY: 28,
     compact: { x: .69, y: .22, size: .29 },
-    wall: ['#d9d2e7', '#d4cce4', '#9181af'],
+    wall: ['#080b17', '#101329', '#28224a'],
   },
   faq: {
-    x: .245, size: .415, dark: 0, lightAngle: -.16, offsetY: 227,
+    x: .245, size: .415, dark: 1, lightAngle: -.16, offsetY: 227,
     compact: { x: .72, y: .23, size: .28 },
-    wall: ['#e6def0', '#e0d5ec', '#beacd2'],
+    wall: ['#090b18', '#151128', '#2a2045'],
   },
   footer: {
     x: .635, size: .83, dark: 1, lightAngle: .17, offsetY: 28,

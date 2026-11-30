@@ -6,7 +6,7 @@ const joins = {
   calendar: [.86, .94],
   faq: [.89, .95],
 }
-const routeOrder = ['hero', 'hackathon', 'courses', 'interlude', 'calendar', 'faq', 'footer']
+const routeOrder = ['hero', 'courses', 'interlude', 'hackathon', 'calendar', 'faq', 'footer']
 const white = ['158,128,226', '246,239,255']
 const blue = ['126,150,230', '220,239,255']
 const rose = ['191,122,181', '255,218,231']
