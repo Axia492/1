@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+<defs>
+  <linearGradient id="wingMain" x1="150" y1="340" x2="540" y2="80" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#070818"/>
+    <stop offset=".24" stop-color="#1b2a80"/>
+    <stop offset=".46" stop-color="#3149d6"/>
+    <stop offset=".64" stop-color="#6b3cf0"/>
+    <stop offset=".82" stop-color="#9a4cf2"/>
+    <stop offset="1" stop-color="#c26cf2"/>
+  </linearGradient>
+  <linearGradient id="wingHind" x1="150" y1="370" x2="480" y2="580" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#070818"/>
+    <stop offset=".32" stop-color="#24308c"/>
+    <stop offset=".58" stop-color="#4b3ad8"/>
+    <stop offset=".8" stop-color="#8a44ec"/>
+    <stop offset="1" stop-color="#b558ee"/>
+  </linearGradient>
+  <linearGradient id="bodyGrad" x1="140" y1="250" x2="180" y2="420" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#2a2c5e"/>
+    <stop offset=".5" stop-color="#10122a"/>
+    <stop offset="1" stop-color="#05060f"/>
+  </linearGradient>
+  <radialGradient id="eyeGlow" cx=".35" cy=".35" r=".8">
+    <stop stop-color="#b9a5ff"/>
+    <stop offset=".6" stop-color="#6b3cf0"/>
+    <stop offset="1" stop-color="#1b2a80"/>
+  </radialGradient>
+  <filter id="tex" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="noise"/>
+    <feComposite in="noise" in2="SourceGraphic" operator="in" result="grained"/>
+    <feBlend in="SourceGraphic" in2="grained" mode="soft-light"/>
+  </filter>
+</defs>
+
+<!-- 前翅（蓝 → 紫流动能量渐变） -->
+<g>
+  <path d="M160 300C210 160 330 60 470 62C560 64 590 150 540 240C495 322 380 360 300 348C240 340 185 325 160 300Z"
+        fill="url(#wingMain)" stroke="#9d8dff" stroke-opacity=".38" stroke-width="1.6"/>
+  <!-- 后翅 -->
+  <path d="M158 340C230 350 330 372 410 440C470 492 452 574 366 584C280 594 196 520 162 420C152 390 150 360 158 340Z"
+        fill="url(#wingHind)" stroke="#9d8dff" stroke-opacity=".3" stroke-width="1.4"/>
+</g>
+
+<!-- 翅脉：能量流动的流线 -->
+<g clip-path="url(#veinClip)">
+  <g stroke="#cfc6ff" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round">
+    <path d="M172 302L300 220L470 96"/>
+    <path d="M300 220L312 128L360 74"/>
+    <path d="M300 220L368 250L520 150"/>
+    <path d="M252 262L232 172L258 96"/>
+    <path d="M252 262L318 296L420 236"/>
+    <path d="M200 288L176 208"/>
+    <path d="M176 348L520 210"/>
+    <path d="M176 348L330 386L392 470"/>
+    <path d="M176 348L262 460L344 548"/>
+    <path d="M170 390L232 420L268 500"/>
+  </g>
+  <g stroke="#e6e0ff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M220 272C280 172 380 104 486 96"/>
+    <path d="M182 356C300 396 380 452 420 512"/>
+  </g>
+</g>
+<clipPath id="veinClip">
+  <path d="M160 300C210 160 330 60 470 62C560 64 590 150 540 240C495 322 380 360 300 348C240 340 185 325 160 300Z"/>
+  <path d="M158 340C230 350 330 372 410 440C470 492 452 574 366 584C280 594 196 520 162 420C152 390 150 360 158 340Z"/>
+</clipPath>
+
+<!-- 躯体与头部（侧面姿态） -->
+<ellipse cx="150" cy="332" rx="13" ry="74" transform="rotate(14 150 332)" fill="url(#bodyGrad)" stroke="#8f84e8" stroke-opacity=".45" stroke-width="1.2"/>
+<circle cx="164" cy="252" r="11" fill="url(#eyeGlow)" stroke="#9d8dff" stroke-opacity=".5"/>
+<g stroke="#b9a5ff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round" fill="none">
+  <path d="M170 244C192 212 216 198 240 194"/>
+  <path d="M172 242C188 206 202 190 216 180"/>
+</g>
+<g fill="#b9a5ff"><circle cx="240" cy="194" r="2.4"/><circle cx="216" cy="180" r="2.4"/></g>
+
+<!-- 金色闪粉 -->
+<g fill="#ffd98a">
+  <circle cx="500" cy="118" r="2.4" opacity=".9"/>
+  <circle cx="432" cy="300" r="1.8" opacity=".75"/>
+  <circle cx="330" cy="468" r="2" opacity=".8"/>
+  <circle cx="256" cy="178" r="1.6" opacity=".7"/>
+  <circle cx="548" cy="242" r="1.5" opacity=".6"/>
+  <circle cx="382" cy="536" r="1.6" opacity=".65"/>
+  <circle cx="204" cy="452" r="1.4" opacity=".55"/>
+</g>
+</svg>

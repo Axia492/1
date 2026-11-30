@@ -1,0 +1,63 @@
+{
+  "url": "https://wing.its-rae.uk/",
+  "provider": "Cloudflare Workers Static Assets",
+  "worker_name": "kaiwu-wing-to-win",
+  "version_id": "ea5bb7d7-d4a4-4c27-949c-d30c952efb89",
+  "access": "public_no_login",
+  "registration": "course_signup_hub_connected_hackathon_closed",
+  "pages": [
+    "/",
+    "/courses",
+    "/signup",
+    "/hackathon",
+    "/volunteers"
+  ],
+  "verification": {
+    "deployment": "succeeded",
+    "browser_homepage": "rendered",
+    "browser_courses": "rendered; filters and details verified",
+    "browser_hackathon": "rendered; course navigation verified",
+    "mobile_navigation": "verified",
+    "mobile_horizontal_overflow": false,
+    "browser_console_errors": [],
+    "local_asset_links": "all present",
+    "automated_http_probe": "Python requests returned HTTP 403; browser access succeeded",
+    "real_feishu_submission": "User reports entry tests completed; no repeat testing or submissions per explicit request.",
+    "wordmark": "text only; left graphic removed on all three pages; production browser verified",
+    "hackathon_registration": "coming soon by user request; disabled; production browser verified",
+    "faq": "Free public-benefit courses, full-attendance certificate, school-approved hours, self-funded token/compute overage, and registration-entry information groups; production browser verified",
+    "course_highlights": "School-supported free courses, user-supplied teaching-team credentials, approved study hours and full-attendance certificate; verified in production",
+    "specific_venues": "Removed from all generated pages and course-detail data",
+    "latest_release": {
+      "deployment": "Cloudflare deployment succeeded",
+      "course_content": "AI 影视 name; introductory courses first, then practical courses, each group ordered by date; specific teaching times announced in corresponding QQ groups",
+      "local_checks": "Build and JavaScript syntax passed; course ordering, naming and date-only course content checked",
+      "signup_integration": "Supplied HTML integrated as /signup; three existing forms and course QQ groups; hackathon remains disabled",
+      "production_signup_testing": "Not repeated at user request",
+      "external_feishu_content": "Unchanged; site naming changes do not rename external Feishu form fields"
+    },
+    "volunteers": {
+      "deployment": "succeeded; live public page displays open form link and original QR",
+      "content": "Six roles; intent registration followed by organizer confirmation",
+      "navigation": "home, hackathon, signup hub, global navigation and footer linked",
+      "local_checks": "build and JS syntax passed; local links present",
+      "responsive": "narrow mobile layout checked; no horizontal overflow",
+      "interaction": "mobile menu and disabled registration status checked; no console errors",
+      "registration_testing": "No submissions or external form tests; public target matched supplied handoff",
+      "remaining": "Feishu success message requires manual setup according to handoff"
+    }
+  },
+  "volunteer_registration": "open_public_feishu_form_connected",
+  "repository": "https://github.com/wumingw956-dotcom/wing-to-win",
+  "automatic_deployment": {
+    "provider": "GitHub Actions",
+    "branch": "main",
+    "workflow": ".github/workflows/deploy.yml",
+    "first_successful_run": "https://github.com/wumingw956-dotcom/wing-to-win/actions/runs/43425111403",
+    "token_scope": "kaiwu-wing-to-win editor; its-rae.uk Workers routes write",
+    "token_expires_expected": "2027-02-11",
+    "members_added": false,
+    "latest_verified_run": "https://github.com/wumingw956-dotcom/wing-to-win/actions/runs/43425455534",
+    "verified_source_commit": "9a78d34509d2a5d2c6ade3144303e1d99a8580d8"
+  }
+}

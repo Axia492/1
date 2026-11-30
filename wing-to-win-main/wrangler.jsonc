@@ -1,0 +1,9 @@
+{
+  "name": "kaiwu-wing-to-win",
+  "account_id": "fb1e62f17a004fb975f6f1ef582f1648",
+  "compatibility_date": "2026-11-12",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "wing.its-rae.uk", "custom_domain": true }]
+}

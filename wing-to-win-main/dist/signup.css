@@ -1,0 +1,135 @@
+/* ==========================================================================
+   报名页样式 signup.css
+   与主站共用 style.css 的设计变量与组件（吸顶导航、页脚、字体栈）。
+   本文件只负责：深色内容区、报名专属组件、移动端加群路径、对比度修正。
+   ========================================================================== */
+
+:root{
+  /* 深色内容区：直接复用主站色板，保持与首页一致的黑色主体、浅色文字与青绿点缀 */
+  --signup-bg:var(--bg);
+  --signup-surface:var(--surface);
+  --signup-ink:var(--ink);
+  --signup-muted:var(--muted);
+  --signup-line:var(--line);
+  --signup-cyan-ink:var(--cyan);
+  --signup-amber-ink:var(--gold);
+}
+
+.signup-page{
+  background:var(--signup-bg);
+  color:var(--signup-ink);
+  font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+/* 导航与页脚保持主站深色，形成明确的品牌连接 */
+.signup-page .site-header{background:#090a0ef2}
+.signup-page .footer{background:#090a0e;color:var(--ink)}
+.signup-page .mobile-cta{display:none}
+
+.signup-main{padding:54px 0 8px}
+
+/* ---------- 首屏介绍 ---------- */
+.signup-intro{padding-bottom:32px}
+.signup-intro .eyebrow{color:var(--signup-cyan-ink)}
+.signup-intro h1{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.22;margin:14px 0 14px}
+.signup-sub{font-size:15px;color:var(--signup-muted);max-width:780px;line-height:1.8}
+.signup-sub em{font-style:normal;color:var(--signup-ink);font-weight:700}
+.signup-note{font-size:13px;color:var(--signup-muted);margin-top:16px;padding:9px 13px;background:rgba(38,214,214,.12);border-left:3px solid var(--cyan);display:inline-block}
+
+/* ---------- 课程亮点条 ---------- */
+.cred{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 18px;background:var(--signup-surface);border:1px solid var(--signup-line);border-radius:3px;margin-bottom:44px}
+.cred span{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--signup-muted);line-height:1.5}
+.cred i{width:5px;height:5px;border-radius:50%;background:var(--cyan);flex:0 0 auto}
+.cred .hl{font-weight:700;color:var(--signup-ink)}
+.cred .cred-label{font-size:12px;font-weight:700;color:var(--signup-cyan-ink);letter-spacing:.04em}
+
+/* ---------- 通用区块 ---------- */
+.signup-section{margin-bottom:46px}
+.signup-section h2{font-size:26px;letter-spacing:-.02em;line-height:1.35;margin-bottom:12px}
+.signup-section-head p{font-size:14px;color:var(--signup-muted);max-width:760px;line-height:1.8}
+.section-hint{font-size:12.5px;color:var(--signup-muted);margin-top:16px;line-height:1.75}
+.transition-hint{font-size:13px;color:var(--signup-muted);margin-top:10px}
+.transition-hint b{color:var(--signup-ink)}
+
+/* ---------- 课程群（ISSUE 02：移动端加群路径） ---------- */
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:20px}
+.gcard{background:var(--signup-surface);border:1px solid var(--signup-line);border-radius:3px;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.gname{font-size:13px;font-weight:700;color:var(--signup-ink);margin:0 0 14px;line-height:1.5}
+.gimg{width:150px;height:auto;border:1px solid var(--signup-line);border-radius:3px;background:#fff;padding:6px}
+.gid{font-size:13px;color:var(--signup-muted);margin-top:14px}
+.gid b{color:var(--signup-ink);letter-spacing:.06em;font-size:15px}
+.gactions{display:flex;gap:8px;margin-top:12px;width:100%}
+.copy-btn{flex:1;min-height:40px;background:transparent;color:var(--signup-ink);border:1px solid #3c4053;border-radius:3px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.copy-btn:hover{background:#1b1e28;border-color:#4c5063}
+.copy-btn.is-copied{background:rgba(38,214,214,.14);border-color:var(--cyan);color:var(--cyan)}
+.qq-join{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:40px;background:var(--cyan);color:#04201f;border:1px solid var(--cyan);border-radius:3px;font-size:13px;font-weight:700;text-decoration:none;transition:background .15s ease}
+.qq-join:hover{background:#66ebdf}
+
+/* ---------- 报名卡片 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--signup-surface);border:1px solid var(--signup-line);border-radius:3px;padding:24px;display:flex;flex-direction:column;transition:border-color .18s ease}
+.card:hover{border-color:#64687e}
+.card h2,.card h3{font-size:19px;font-weight:800;margin:12px 0 8px;line-height:1.4}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border:1px solid;border-radius:2px;width:fit-content}
+.tag-course{color:var(--signup-cyan-ink);border-color:rgba(38,214,214,.5);background:rgba(38,214,214,.12)}
+.tag-practice{color:#7fe0b0;border-color:rgba(127,224,176,.42);background:rgba(127,224,176,.1)}
+.tag-volunteer{color:var(--violet);border-color:rgba(164,169,222,.4);background:rgba(164,169,222,.1)}
+.tag-hackathon{color:var(--signup-amber-ink);border-color:rgba(238,179,111,.4);background:rgba(238,179,111,.1)}
+.meta{font-size:13.5px;color:var(--signup-muted);line-height:1.7}
+.limit{font-size:13px;color:var(--signup-amber-ink);background:rgba(238,179,111,.12);border:1px solid rgba(238,179,111,.32);border-radius:3px;padding:6px 10px;margin:12px 0;width:fit-content}
+.desc{font-size:13px;color:var(--signup-muted);flex:1;line-height:1.8}
+.row{display:flex;align-items:center;gap:14px;margin-top:18px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;background:var(--cyan);color:#04201f;text-decoration:none;font-size:15px;font-weight:700;border-radius:3px;transition:background .15s ease}
+.btn:hover{background:#66ebdf}
+.qr{width:78px;height:78px;border:1px solid var(--signup-line);border-radius:3px;padding:4px;background:#fff;flex:0 0 auto}
+.soon{margin-top:18px;min-height:46px;display:flex;align-items:center;justify-content:center;background:#1b1d26;color:var(--signup-muted);font-size:14.5px;font-weight:700;border:1px dashed #3c4053;border-radius:3px}
+.card.is-disabled{opacity:.78}
+
+/* ---------- 填写须知 ---------- */
+.notes-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;background:var(--signup-surface);border:1px solid var(--signup-line);border-radius:3px;padding:22px 24px}
+.notes-list li{font-size:13.5px;color:var(--signup-muted);padding-left:20px;position:relative;line-height:1.8}
+.notes-list li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--cyan)}
+
+/* ---------- 页脚说明（ISSUE 05：对比度 ≥ 4.5:1） ---------- */
+.foot{margin-top:8px;padding:28px 0 42px;font-size:12.5px;color:#8b8fa2;text-align:center;line-height:1.9}
+
+/* ---------- 页面内公告区（ISSUE 06） ---------- */
+.page-announcements{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.page-announcements[hidden]{display:none}
+.announce{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--signup-line);border-left:3px solid var(--cyan);background:var(--signup-surface);font-size:13px;color:var(--signup-muted);line-height:1.7}
+.announce.announce-important{border-left-color:var(--gold);background:#241b10;color:#f0d9b5}
+.announce-label{font-weight:700;flex:0 0 auto}
+.announce-text{flex:1}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:760px){
+  .signup-main{padding:34px 0 4px}
+  .signup-intro{padding-bottom:24px}
+  .cred{margin-bottom:32px}
+  .signup-section{margin-bottom:34px}
+  .signup-section h2{font-size:22px}
+  .notes-list{padding:18px 16px}
+}
+@media(max-width:620px){
+
+/* ==========================================================================
+   光流蝶影 · 报名页适配层
+   ========================================================================== */
+.signup-page .site-header{background:transparent}
+.signup-page .footer{background:transparent;color:var(--ink)}
+.signup-intro .eyebrow{color:#a9c6f5}
+.signup-note{border-left:0;border-radius:14px;background:rgba(169,198,245,.1);padding:11px 18px;border:1px solid rgba(169,198,245,.25)}
+.cred,.gcard,.card,.notes-list{border-radius:20px;background:linear-gradient(160deg,rgba(20,28,56,.62),rgba(7,9,22,.78));border-color:rgba(169,198,245,.2)}
+.card:hover{border-color:rgba(185,166,232,.5);box-shadow:var(--glow-soft)}
+.gimg{border-radius:16px}.qr{border-radius:14px}
+.copy-btn{border-radius:999px}.copy-btn.is-copied{background:rgba(169,198,245,.12);border-color:#a9c6f5;color:#d4c4ff}
+.qq-join,.btn{background-image:var(--grad);background-size:200% 200%;color:#090c1c;border:0;border-radius:999px}
+.qq-join:hover,.btn:hover{background-position:32% 50%;filter:brightness(1.08)}
+.tag{border-radius:999px}
+.tag-course{color:#c4d2f2;border-color:rgba(169,198,245,.5);background:rgba(169,198,245,.12)}
+.tag-hackathon{color:var(--gold);border-color:rgba(255,224,173,.4);background:rgba(255,224,173,.1)}
+.limit{border-radius:999px;background:rgba(255,224,173,.08)}
+.soon{border-radius:999px;background:rgba(18,22,44,.6);border-color:rgba(169,198,245,.25)}
+.announce{border-radius:16px;border-left-color:#a9c6f5;background:rgba(18,22,44,.5)}
+.announce.announce-important{border-left-color:var(--gold);background:rgba(50,40,26,.5)}
+.foot{color:#9aabc9}
