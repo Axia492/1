@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000004">
+<title>报名信息 · 翼展未来 AI 人才节</title>
+<meta name="description" content="恩施首届 AI 人才节报名信息页。填写报名信息并加入对应课程群，入群即确认课程报名。">
+<meta property="og:title" content="报名信息 · 翼展未来 AI 人才节">
+<meta property="og:description" content="恩施首届 AI 人才节，2026 年 11 月 12 日至 12 月 13 日。填写报名信息并加入对应课程群，入群即确认课程报名。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/butterfly-crystal.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="signup.css?v=2">
+</head>
+<body class="signup-page">
+<a class="skip" href="#main">跳到主要内容</a>
+{{SITE_HEADER}}
+<main id="main" class="signup-main">
+<div class="wrap">
+
+  <div class="page-announcements" id="page-announcements" role="status" aria-live="polite" hidden></div>
+
+  <div class="signup-intro">
+    <p class="eyebrow">SIGNUP / 报名信息</p>
+    <h1>恩施首届AI人才节 · 报名信息</h1>
+    <p class="signup-sub">湖北民族大学 × 可翼开物 ｜ 2026年11月—12月。课程与黑客松分别报名：<em>通识课、正课、黑客松各自填写对应报名信息</em>，未参加课程的同学也可报名黑客松。</p>
+    <p class="signup-note">各入口分别填写报名信息，提交后只显示本人的填写内容，不会看到其他同学的信息。</p>
+  </div>
+
+  <div class="cred">
+    <span class="cred-label">课程亮点</span>
+    <span><i></i><b class="hl">校方支持 · 公益免费</b></span>
+    <span><i></i>授课团队来自<b class="hl">全球艺术黑客松</b>、<b class="hl">戛纳赛季</b>获奖团队</span>
+    <span><i></i>正课按校方规则<b class="hl">计学时</b></span>
+    <span><i></i>通识课与正课都<b class="hl">从零基础起步</b></span>
+  </div>
+
+  <section class="signup-section" id="course-groups">
+    <div class="signup-section-head">
+      <h2>课程群 · 用 QQ 扫码加入</h2>
+      <p>请填写报名信息，并加入所选方向的课程群。入群即确认课程报名，无需审核。课程安排与后续通知将在群内发布。同时报两个方向的同学，两个群都要加入；已在群内的无需重复加入。</p>
+    </div>
+    <div class="ggrid">
+{{GROUPS}}
+    </div>
+    <p class="section-hint">手机端无法扫描屏幕上的二维码，请使用「复制群号」或「一键加群」；两者都无法使用时，可在 QQ 中手动搜索上方群号加入。</p>
+    <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="signup-section" id="apply">
+    <div class="signup-section-head">
+      <h2>报名入口</h2>
+      <p class="transition-hint">点击下方按钮后将在<b>新窗口</b>打开飞书报名表单。官网不收集、不保存报名人信息，报名数据仅保存在飞书。</p>
+    </div>
+    <div class="grid">
+{{FORMS}}
+    </div>
+  </section>
+
+  <section class="signup-section" id="notes">
+    <h2>填写须知</h2>
+    <ul class="notes-list">
+      <li>请填写报名信息，并加入所选方向的课程群。入群即确认课程报名，无需审核。</li>
+      <li>AI 影视与品牌设计可同时报名；通识课与正课分别填写对应报名信息，不要求先上通识课。</li>
+      <li>同时报两个方向的同学，需加入两个课程群；入群状态由本人如实填写，未入群请尽快加入。</li>
+      <li>课程为校方支持的公益免费课程；Token、算力等超出课程友情赠送额度的部分，费用需自行承担。</li>
+      <li>各场名额有限，先到先得；额满即关闭入口，不设候补。</li>
+      <li>正课从零基础起步，按步骤带练；完成所有课程并保持全勤，方可获得证书。学时按校方批准规则执行，以官方通知为准。</li>
+      <li>课程与黑客松分别报名。未参加课程的同学也可报名黑客松。</li>
+      <li>黑客松将根据作品及相关能力证明进行筛选，具体要求将在报名开放时公布；参加课程不自动获得参赛资格。</li>
+      <li>页面只标注日期，具体上课时间与安排将在课程群内发布。</li>
+      <li>提交报名信息即表示同意活动影像与作品用于活动宣传。</li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    主办：湖北民族大学 · 可翼开物（CoEvolve）<br>
+    报名信息仅用于本次活动组织与通知
+  </div>
+
+</div>
+</main>
+{{SITE_FOOTER}}
+<script src="site-data.js?v=3" defer></script>
+<script src="app.js?v=3" defer></script>
+<script src="signup.js?v=3" defer></script>
+</body>
+</html>
