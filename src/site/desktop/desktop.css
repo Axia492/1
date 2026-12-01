@@ -1,0 +1,370 @@
+:root {
+  --desktop-line: #b5c9ff33;
+  --desktop-accent: #c9d7ff;
+  --glass-wings: url("../assets/mature-glass-wings.webp");
+}
+
+html { background: #0a1020; }
+html:has(.register-page) { scroll-behavior: auto; }
+
+body,
+.signup-page {
+  background: linear-gradient(155deg, #10172b, #0a1020 52%, #10162a);
+}
+
+body::before {
+  background:
+    radial-gradient(ellipse at 78% 29%, #789bdf24, transparent 59%),
+    radial-gradient(ellipse at 61% 68%, #9c77c220, transparent 65%);
+}
+
+body:not(.home-page)::after {
+  content: "";
+  position: fixed;
+  inset: clamp(110px, 16vh, 168px) -5vw auto auto;
+  width: min(75vw, 1120px);
+  aspect-ratio: 880 / 202;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--glass-wings) no-repeat center / cover;
+  mask-image: linear-gradient(90deg, transparent 17%, #000 51%, #000 90%, transparent),
+    linear-gradient(transparent, #000 22%, #000 73%, transparent);
+  mask-composite: intersect;
+  mix-blend-mode: screen;
+  opacity: .59;
+}
+
+.wrap {
+  width: min(1200px, calc(100% - clamp(56px, 7vw, 116px)));
+}
+
+.site-header {
+  top: 0;
+  padding-block: 12px;
+  pointer-events: none;
+}
+
+.signup-page .site-header { background: transparent; }
+
+.site-header .nav-shell {
+  position: relative;
+  min-height: 62px;
+  padding-inline: 0;
+  gap: clamp(10px, 1.8vw, 24px);
+  background: #10172be8;
+  border: 0;
+  border-bottom: 1px solid var(--desktop-line) !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+  transition: transform 240ms ease, opacity 200ms ease;
+}
+
+.site-header[data-desktop-nav-hidden] .nav-shell:not(:focus-within) {
+  transform: translateY(calc(-100% - 16px));
+  pointer-events: none;
+  opacity: 0;
+}
+
+.site-header .main-nav {
+  gap: clamp(10px, 1.8vw, 26px);
+  white-space: nowrap;
+  text-shadow: none;
+  order: 0;
+  flex-basis: auto;
+}
+
+.site-header .main-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--desktop-accent);
+  text-underline-offset: 9px;
+}
+
+.site-header .main-nav a[aria-current="page"]::after { display: none; }
+.site-header .nav-cta { white-space: nowrap; margin-inline-start: 0; }
+
+.preview-strip {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.home-page [data-prism-scene]:not([data-prism-scene="hero"]),
+body .footer,
+.signup-page .footer,
+body .page-intro,
+body .manifesto {
+  background: transparent;
+}
+
+.home-page .hero::before {
+  background: radial-gradient(ellipse at 78% 38%, #3a3859 0%, #171f35 54%, #141d31 90%);
+  mask-image: linear-gradient(black 82%, transparent);
+}
+
+.home-page.has-continuous-prism .hero::before {
+  opacity: .24;
+}
+
+.home-page .desktop-prism-flow {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.prism-poster,
+.prism-art .prism-canvas,
+.prism-flow-canvas,
+.prism-relay-canvas,
+.course-card .card-art,
+.inner-optics,
+.section-index,
+.art-note,
+.timeline-row.is-ongoing::after { display: none; }
+
+.timeline-row.is-ongoing .timeline-type { margin-inline-end: 0; }
+
+.prism-fallback::before,
+.prism-fallback::after { content: none; }
+
+.home-page .prism-art .prism-fallback {
+  visibility: visible;
+  background: var(--glass-wings) no-repeat center / 154% auto;
+  mask-image: radial-gradient(ellipse 65% 31% at 50% 50%, #000 41%, transparent 95%);
+  mix-blend-mode: screen;
+}
+
+.home-page.has-continuous-prism .prism-art .prism-fallback { visibility: hidden; }
+
+.home-page .hack-visual {
+  background: transparent;
+  border-color: var(--desktop-line);
+}
+
+.section { padding-block: clamp(56px, 6vw, 88px); }
+
+:is(.course-card, .track, .gcard, .card, .cred, .notes-list, .enroll-box, .hack-feature,
+  .form-section, .member-card, .lookup-result, .registration-guide,
+  .success-card, .signup-note, .partner-note, .schedule-note, .register-notice-bar) {
+  min-inline-size: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.register-notice-bar { padding-inline: 0; }
+
+.register-page .member-card:first-child { background: transparent; border-color: transparent; }
+
+:is(.course-card, .track, .gcard, .card, .enroll-box, .hack-feature, .form-section, .lookup-result) {
+  padding-inline: 0;
+  border-block-start: 1px solid var(--desktop-line);
+}
+
+.hack-feature { border-block-end: 1px solid var(--desktop-line); }
+.hack-visual { padding-inline-start: 0; }
+.course-grid, .tracks, .ggrid { column-gap: clamp(26px, 4vw, 64px); }
+.course-card::before, .course-card.brand-course::before { content: none; }
+.course-card.is-ongoing { box-shadow: none; }
+
+:is(.course-card, .track, .gcard, .card):hover {
+  transform: none;
+  border-color: var(--desktop-accent);
+  box-shadow: none;
+}
+
+.register-page .form-section { padding-block: clamp(24px, 3vw, 38px); }
+.register-page .member-card {
+  padding: 22px 0 8px;
+  border-block-start: 1px solid var(--desktop-line);
+}
+.register-page .member-card:first-child { border-block-start: 0; padding-block-start: 0; }
+.register-page .member-card:last-child { padding-block-end: 0; }
+
+.register-meta span {
+  background: transparent;
+  border: 0;
+  border-inline-start: 1px solid var(--desktop-line);
+  border-radius: 0;
+  padding-block: 3px;
+}
+.register-meta span:first-child { border-inline-start: 0; padding-inline-start: 0; }
+
+.timeline-row.is-ongoing {
+  background: transparent;
+  border-inline: 0;
+  border-color: var(--desktop-line);
+  box-shadow: none;
+}
+
+.course-card.is-ended,
+.timeline-row.is-ended {
+  opacity: .86;
+  filter: saturate(.8);
+}
+
+:is(.nav-cta, .button, .btn, .qq-join, .form-submit) {
+  border-radius: 9px;
+  box-shadow: 0 3px 16px #97aef339;
+  animation: none;
+}
+
+:is(.nav-cta, .button, .btn, .qq-join, .form-submit)::after { content: none; }
+
+:is(.nav-cta, .button, .btn, .qq-join, .form-submit):hover,
+.button.is-open-entry:hover { box-shadow: 0 7px 18px #97aef354; }
+
+.register-hero .lookup-anchor {
+  color: #e5eeff;
+  border-color: var(--desktop-line);
+  font-weight: 700;
+}
+
+.register-hero .lookup-anchor:hover,
+.register-hero .lookup-anchor:focus-visible {
+  border-color: var(--desktop-accent);
+}
+
+.register-page .form-section.reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.lookup-section:target { border-color: var(--desktop-accent); }
+
+.desktop-page-transition {
+  display: none;
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #11172c;
+  isolation: isolate;
+}
+
+html[data-desktop-transition] .desktop-page-transition { display: block; }
+.desktop-page-transition::backdrop { background: transparent; }
+
+.desktop-page-transition::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(88vw, 1180px);
+  aspect-ratio: 880 / 202;
+  transform: translate(-50%, -50%);
+  background: var(--desktop-transition-art, var(--glass-wings)) no-repeat center / cover;
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 78%, transparent),
+    linear-gradient(transparent, #000 23%, #000 78%, transparent);
+  mask-composite: intersect;
+  mix-blend-mode: screen;
+}
+
+html[data-desktop-transition="out"] .desktop-page-transition {
+  animation: desktop-page-out 200ms ease-in-out both;
+}
+
+html[data-desktop-transition="out"] .desktop-page-transition::before {
+  animation: desktop-wing-out 200ms ease-out both;
+}
+
+html[data-desktop-transition="in"] .desktop-page-transition {
+  animation: desktop-page-in 400ms ease-in-out both;
+}
+
+html[data-desktop-transition="in"] .desktop-page-transition::before {
+  animation: desktop-wing-in 400ms ease-out both;
+}
+
+@keyframes desktop-page-out {
+  from { opacity: var(--desktop-transition-start-opacity, 0); }
+  to { opacity: 1; }
+}
+
+@keyframes desktop-page-in {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes desktop-wing-out {
+  from { transform: var(--desktop-transition-start-transform, translate(-50%, -47%) scale(.975)); }
+  to { transform: translate(-50%, -50%); }
+}
+
+@keyframes desktop-wing-in {
+  from { transform: translate(-50%, -50%); }
+  to { transform: translate(-50%, -53%) scale(1.035); }
+}
+
+:is(#course-dialog, #poster-dialog) {
+  opacity: 0;
+  border-radius: 14px;
+  background: #10182bed;
+  border-color: var(--desktop-line);
+  transform-origin: center 32%;
+  transform: perspective(900px) rotateX(-9deg) translateY(20px);
+  transition: opacity 250ms ease, transform 320ms cubic-bezier(.22,.74,.25,1),
+    display 320ms allow-discrete, overlay 320ms allow-discrete;
+}
+
+#poster-dialog { transform: translateY(24px) scale(.98); }
+
+:is(#course-dialog, #poster-dialog)[open] {
+  opacity: 1;
+  transform: none;
+}
+
+:is(#course-dialog, #poster-dialog)::backdrop {
+  opacity: 0;
+  background: #060a13be;
+  backdrop-filter: blur(7px);
+  transition: opacity 250ms ease, display 320ms allow-discrete, overlay 320ms allow-discrete;
+}
+
+:is(#course-dialog, #poster-dialog)[open]::backdrop { opacity: 1; }
+
+html[data-desktop-transition="covered"] :is(#course-dialog, #poster-dialog),
+html[data-desktop-transition="covered"] :is(#course-dialog, #poster-dialog)::backdrop { transition: none; }
+
+@starting-style {
+  #course-dialog[open] {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-9deg) translateY(20px);
+  }
+
+  #poster-dialog[open] {
+    opacity: 0;
+    transform: translateY(24px) scale(.98);
+  }
+
+  :is(#course-dialog, #poster-dialog)[open]::backdrop { opacity: 0; }
+}
+
+@media (max-width: 940px) {
+  .site-header .nav-cta { gap: 8px; padding-inline: 12px; }
+  .site-header .brand-name { font-size: 16px; }
+  .site-header .brand-name small { font-size: 8px; }
+  .site-header .main-nav { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-desktop-transition] .desktop-page-transition { display: none; }
+
+  .site-header .nav-shell,
+  :is(#course-dialog, #poster-dialog),
+  :is(#course-dialog, #poster-dialog)::backdrop { transition: none; }
+}

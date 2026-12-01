@@ -38,6 +38,10 @@
   pointer-events: none;
 }
 
+.desktop-prism-flow {
+  display: none;
+}
+
 .prism-flow-fade {
   mask-image: linear-gradient(#000 57%, transparent);
 }

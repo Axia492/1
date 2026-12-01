@@ -2,6 +2,11 @@ import * as THREE from './vendor/three/three.module.min.js'
 import { fieldOfView, project } from './prism-wings.js?v=2'
 import { createGlassStage, paintGlassLight, poseGlass, setGlassLight } from './prism-shards.js?v=6'
 import { drawRelay, makeRelayPaths } from './prism-relay.js?v=2'
+import { prismStops, samplePrismSequence } from './desktop/prism-sequence.js'
+
+const desktopLighting = {
+  dark: 1, lightAngle: .17, wall: ['#101626', '#221b36', '#38294e'],
+}
 
 const scenes = {
   hackathon: {
@@ -37,6 +42,7 @@ const scenes = {
 }
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const desktop = window.matchMedia('(min-width: 761px)')
 const { clamp, lerp, smoothstep } = THREE.MathUtils
 
 const wingCheckpoints = [
@@ -183,6 +189,38 @@ function paintRoute(canvas, paths, width, height, compact, strength) {
   drawRelay(context, paths, compact, strength)
 }
 
+function createPlate() {
+  const wall = document.createElement('canvas')
+  wall.width = 1
+  wall.height = 1
+  const texture = new THREE.CanvasTexture(wall)
+  texture.generateMipmaps = false
+  texture.minFilter = THREE.LinearFilter
+  return { wall, texture }
+}
+
+function softenPlate(context, width, height, x, y) {
+  context.save()
+  context.globalAlpha = 1
+  context.globalCompositeOperation = 'destination-in'
+  context.translate(x, y)
+  context.scale(width * .58, height * .69)
+  const mask = context.createRadialGradient(0, 0, .10, 0, 0, 1)
+  mask.addColorStop(0, '#000')
+  mask.addColorStop(.56, 'rgba(0,0,0,.73)')
+  mask.addColorStop(1, 'transparent')
+  context.fillStyle = mask
+  context.fillRect(-2, -2, 4, 4)
+  context.restore()
+}
+
+function layoutTop(element) {
+  let top = 0
+  // Use layout coordinates so that content reveal transforms cannot move a handoff.
+  for (let node = element; node; node = node.offsetParent) top += node.offsetTop
+  return top
+}
+
 function startPrismFlow() {
   const buffer = document.createElement('canvas')
   const context = buffer.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' })
@@ -191,6 +229,14 @@ function startPrismFlow() {
   const renderer = new THREE.WebGLRenderer({ canvas: buffer, context, alpha: true })
   renderer.setClearColor(0x000000, 0)
   const stage = createGlassStage()
+  const continuousCanvas = document.createElement('canvas')
+  continuousCanvas.className = 'desktop-prism-flow'
+  continuousCanvas.setAttribute('aria-hidden', 'true')
+  continuousCanvas.hidden = true
+  const continuousOutput = continuousCanvas.getContext('2d')
+  const continuousPlate = createPlate()
+  let continuousSignature = ''
+  document.body.prepend(continuousCanvas)
 
   const layers = []
   for (const section of document.querySelectorAll('[data-prism-scene]')) {
@@ -204,37 +250,94 @@ function startPrismFlow() {
       layers.push({ name, section, route, art, signature: '' })
       continue
     }
-
     const canvas = document.createElement('canvas')
     const output = canvas.getContext('2d')
     if (!output) continue
     canvas.className = 'prism-flow-canvas'
     canvas.setAttribute('aria-hidden', 'true')
     route.after(canvas)
-    const wall = document.createElement('canvas')
-    wall.width = 1
-    wall.height = 1
-    const texture = new THREE.CanvasTexture(wall)
-    texture.generateMipmaps = false
-    texture.minFilter = THREE.LinearFilter
-    layers.push({ name, section, art, route, canvas, output, wall, texture, preset: scenes[name], signature: '' })
+    layers.push({ name, section, route, canvas, output, ...createPlate(), preset: scenes[name], signature: '' })
   }
 
   const wingLayers = layers.filter(layer => !layer.art)
+  function renderContinuous() {
+    const { clientWidth: width, clientHeight: height, scrollHeight } = document.documentElement
+    if (!continuousOutput || !width || !height) return
+    const maxScroll = Math.max(0, scrollHeight - height)
+    const scroll = clamp(scrollY, 0, maxScroll)
+    const stops = prismStops(layers.map(({ section }) => layoutTop(section)), height, maxScroll)
+    const pose = samplePrismSequence(stops, motion.matches ? 0 : scroll)
+    const ratio = Math.min(devicePixelRatio, 1.15, Math.sqrt(950000 / (width * height)))
+    const pixelsWide = Math.max(2, Math.round(width * ratio))
+    const pixelsHigh = Math.max(2, Math.round(height * ratio))
+    const signature = [width, height, pixelsWide, pixelsHigh, ...Object.values(pose)].join(':')
+    if (continuousSignature === signature) return
+    continuousSignature = signature
+
+    const { wall, texture } = continuousPlate
+    if (wall.width !== pixelsWide || wall.height !== pixelsHigh) {
+      wall.width = continuousCanvas.width = pixelsWide
+      wall.height = continuousCanvas.height = pixelsHigh
+    }
+    if (buffer.width !== pixelsWide || buffer.height !== pixelsHigh) renderer.setSize(pixelsWide, pixelsHigh, false)
+
+    const halfWidth = fieldOfView * width / height
+    const x = (pose.x * 2 - 1) * halfWidth
+    const y = (1 - pose.y * 2) * fieldOfView
+    const size = Math.min(.60, halfWidth * .36) * pose.scale
+    const floor = y - size * lerp(1.90, 1.17, pose.growth)
+    const floorLine = project(new THREE.Vector3(0, floor, -1), pixelsWide, pixelsHigh)[1]
+    paintStage(wall, { ...desktopLighting, x: pose.x }, false, floorLine, (pose.y - .39) * pixelsHigh)
+    const primary = project(new THREE.Vector3(x - size * .78, y + size * .06, .07), width, height)
+    const peer = project(new THREE.Vector3(x + size * .70, y + size * .12, -.01), width, height)
+    const paths = makeRelayPaths('courses', width, height, false, primary, peer, pose.open)
+    poseGlass(stage, { x, y, size, floor, growth: pose.growth, open: pose.open,
+      width, height, compact: false, continuous: true })
+    setGlassLight(stage, texture, pixelsWide, pixelsHigh, desktopLighting.dark)
+    const wallContext = wall.getContext('2d')
+    wallContext.save()
+    wallContext.scale(pixelsWide / width, pixelsHigh / height)
+    drawRelay(wallContext, paths, false, .48)
+    paintGlassLight(wallContext, stage, width, height, desktopLighting.dark)
+    wallContext.restore()
+    texture.needsUpdate = true
+    renderer.render(stage.scene, stage.camera)
+
+    continuousOutput.clearRect(0, 0, pixelsWide, pixelsHigh)
+    continuousOutput.globalAlpha = pose.light * .66
+    continuousOutput.drawImage(wall, 0, 0)
+    softenPlate(continuousOutput, pixelsWide, pixelsHigh, pose.x * pixelsWide, pose.y * pixelsHigh)
+    continuousOutput.globalAlpha = pose.light
+    continuousOutput.drawImage(buffer, 0, 0)
+    continuousCanvas.hidden = false
+    document.body.classList.add('has-continuous-prism')
+  }
+
+  function hideContinuous() {
+    continuousCanvas.hidden = true
+    continuousSignature = ''
+    document.body.classList.remove('has-continuous-prism')
+  }
+
   let frame = 0
   function renderLayers() {
     frame = 0
     if (context.isContextLost()) return
 
+    if (desktop.matches) {
+      renderContinuous()
+      return
+    }
+    if (!continuousCanvas.hidden) hideContinuous()
     const frames = layers.map(layer => ({ layer, rect: layer.section.getBoundingClientRect() }))
     const wingScenes = frames.filter(({ layer }) => !layer.art)
     const wingProgress = motion.matches || !wingScenes.length ? null : wingProgressAtScroll(wingScenes, innerHeight)
     for (const { layer, rect } of frames) {
       const { name, art, route, canvas, output, wall, texture, preset } = layer
+      const compact = rect.width <= 760
       const width = Math.round(rect.width)
       const height = Math.round(rect.height)
       if (!width || !height || rect.bottom <= 0 || rect.top >= innerHeight) continue
-      const compact = width <= 760
       const stageHeight = Math.min(height, compact ? 370 : 510)
       const closing = name === 'footer'
       const travel = closing ? Math.min(height, Math.max(1, innerHeight - (compact ? 64 : 0))) : innerHeight + stageHeight
@@ -329,6 +432,7 @@ function startPrismFlow() {
 
   buffer.addEventListener('webglcontextlost', event => {
     event.preventDefault()
+    hideContinuous()
     for (const { canvas, output } of layers) {
       if (output) output.clearRect(0, 0, canvas.width, canvas.height)
     }

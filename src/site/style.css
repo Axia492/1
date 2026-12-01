@@ -329,3 +329,11 @@ dialog::backdrop{background:#010208d9;backdrop-filter:blur(10px)}
   .nav-cta:after,.button:after,.btn:after,.qq-join:after,.form-submit:after,
   .jelly,.jelly-frame,.jelly-soft{animation:none!important}
 }
+
+.registration-progress{max-width:29rem;margin:18px 0;display:grid;gap:7px;color:#d9e2fb}
+.registration-progress strong{font-size:15px;font-variant-numeric:tabular-nums}
+.registration-progress small{color:#aab7d6;font-size:12px}
+.registration-progress progress{width:100%;height:7px;appearance:none;border:0;border-radius:999px;overflow:hidden;background:#262b45;color:#a9c6f5}
+.registration-progress progress::-webkit-progress-bar{background:#262b45}
+.registration-progress progress::-webkit-progress-value{background:linear-gradient(90deg,#7fa8e8,#b9a6e8);border-radius:999px}
+.registration-progress progress::-moz-progress-bar{background:linear-gradient(90deg,#7fa8e8,#b9a6e8);border-radius:999px}

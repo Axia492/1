@@ -1,0 +1,13 @@
+{
+  "name": "wing-to-win-registration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview:setup": "wrangler d1 migrations apply DB --local --config config/wrangler.jsonc --persist-to output/preview-state",
+    "preview": "wrangler dev --local --config config/wrangler.jsonc --ip 127.0.0.1 --port 8769 --persist-to output/preview-state",
+    "test": "node --test src/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}

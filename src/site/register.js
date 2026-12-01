@@ -16,14 +16,10 @@
   const displayedValue = trigger.querySelector('.cs-value');
   const options = [...picker.querySelectorAll('.cs-option')];
   const sizes = new Map([['影视创作', [3]], ['品牌设计', [1, 2]]]);
-  const requestId = crypto.randomUUID();
+  const requestId = sessionStorage.getItem('wing-registration-request') || crypto.randomUUID();
   let busy = false;
   let successful = false;
   let attemptedPayload = null;
-
-  if (['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
-    document.querySelector('#local-registration-note').hidden = false;
-  }
 
   function showStatus(message) {
     status.textContent = message;
@@ -123,10 +119,12 @@
       return;
     }
 
+    if (!window.dispatchEvent(new Event('wing:signup-check', { cancelable: true }))) return;
+    const email = document.querySelector('#signup-email').value.trim().toLowerCase();
     const values = new FormData(form);
     const fields = Object.fromEntries([...values].filter(([key]) => !['consent', 'website', 'teamSize'].includes(key)));
     const selectedSize = Number(teamSize.value);
-    const payload = JSON.stringify({ fields, teamSize: selectedSize });
+    const payload = JSON.stringify({ fields, teamSize: selectedSize, email });
     if (attemptedPayload && attemptedPayload !== payload) {
       showStatus('上次提交结果尚未确认。请恢复上次内容重试，或联系主办方核对，避免重复报名。');
       return;
@@ -137,11 +135,12 @@
     submit.textContent = '正在提交…';
     status.textContent = '正在保存报名信息，请勿关闭页面。';
     attemptedPayload = payload;
+    sessionStorage.setItem('wing-registration-request', requestId);
     try {
       const response = await fetch(form.getAttribute('action'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ requestId, fields, teamSize: selectedSize, consent: values.has('consent'), website: values.get('website') || '' }),
+        body: JSON.stringify({ requestId, fields, teamSize: selectedSize, email, consent: values.has('consent'), website: values.get('website') || '' }),
         signal: AbortSignal.timeout(65000),
       });
       if (response.status === 404 || response.status === 405 || response.status === 501) {
@@ -151,15 +150,18 @@
       const result = await response.json().catch(() => null);
       if (!response.ok || !result?.ok || typeof result.receipt !== 'string' || !result.receipt.trim()) {
         if (response.status >= 400 && response.status < 500 && result?.error) attemptedPayload = null;
+        if (response.status === 401) window.dispatchEvent(new Event('wing:signup-expired'));
         throw new Error(result?.error || '暂时无法确认提交结果，请保留本页重试。');
       }
 
       successful = true;
+      sessionStorage.removeItem('wing-registration-request');
       form.hidden = true;
       const success = document.querySelector('#registration-success');
       document.querySelector('#receipt').textContent = result.receipt;
       success.hidden = false;
       success.focus();
+      window.dispatchEvent(new Event('wing:registration-updated'));
     } catch (error) {
       showStatus(error.name === 'TimeoutError'
         ? '提交结果暂未确认。请保留本页，点击重试；不要重复填写另一份报名。'

@@ -4,6 +4,7 @@ const art = document.querySelector('.prism-art')
 const hero = art.closest('.hero')
 const poster = document.querySelector('.prism-poster')
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const desktop = window.matchMedia('(min-width: 761px)')
 const { clamp, lerp, smoothstep, degToRad } = THREE.MathUtils
 
 const foldProfile = [
@@ -234,7 +235,7 @@ function startPrism() {
     const handoff = 1 - smoothstep(poster.getBoundingClientRect().top / innerHeight, .37, .98)
     poster.style.setProperty('--prism-handoff', handoff.toFixed(3))
     if (
-      motion.matches || artRect.bottom < 0 || artRect.top > innerHeight
+      motion.matches || desktop.matches || artRect.bottom < 0 || artRect.top > innerHeight
       || artRect.width === 0 || artRect.height === 0 || context.isContextLost()
     ) return
 
@@ -314,6 +315,14 @@ function startPrism() {
   scheduleRender()
 }
 
-if (!motion.matches) {
-  startPrism()
+function startCompactPrism() {
+  if (!motion.matches && !desktop.matches) {
+    desktop.removeEventListener('change', startCompactPrism)
+    motion.removeEventListener('change', startCompactPrism)
+    startPrism()
+  }
 }
+
+desktop.addEventListener('change', startCompactPrism)
+motion.addEventListener('change', startCompactPrism)
+startCompactPrism()

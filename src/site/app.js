@@ -2,8 +2,9 @@
   'use strict';
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compactLayout = matchMedia('(max-width: 760px)');
   const spawnRipple = (x, y, span) => {
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || !compactLayout.matches) return;
     const size = Math.max(90, Math.min(220, span * 1.9));
     const ripple = document.createElement('span');
     ripple.className = 'ui-ripple';
@@ -24,7 +25,7 @@
     el.classList.add(cls);
   };
   const motionTarget = event => {
-    if (reducedMotion.matches) return null;
+    if (reducedMotion.matches || !compactLayout.matches) return null;
     const target = event.target.closest?.(clickableSelector);
     if (!target || target.disabled || target.readOnly || target.getAttribute('aria-disabled') === 'true') return null;
     return target;

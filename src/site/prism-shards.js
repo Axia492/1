@@ -17,6 +17,16 @@ const fractureDepths = [0, 3, 2, 2, 1]
 const planeLimit = 32
 const dispersion = .042
 const cameraPosition = new THREE.Vector3(0, 0, 4)
+const bladeCenters = outlines.map(outline => outline.reduce(
+  (center, [x, y]) => center.add(new THREE.Vector2(x, y)), new THREE.Vector2(),
+).divideScalar(outline.length))
+const bladeTilts = [
+  [.035, -.070, .021],
+  [-.041, .031, -.017],
+  [.060, .053, .022],
+  [-.052, -.026, -.025],
+  [.029, .066, .008],
+]
 
 function shaderSection(from, to) {
   return fragmentShader.slice(fragmentShader.indexOf(from), fragmentShader.indexOf(to))
@@ -320,27 +330,31 @@ export function createGlassStage() {
   return stage
 }
 
-export function poseGlass(stage, { x, y, size, growth, open, compact, width, height, floor }) {
+export function poseGlass(stage, { x, y, size, growth, open, compact, width, height, floor, continuous = false }) {
   stage.camera.aspect = width / height
   stage.camera.updateProjectionMatrix()
   stage.shared.uFloorY.value = floor
   const turn = new THREE.Quaternion()
   const tilt = new THREE.Quaternion()
+  const bladeTurn = new THREE.Quaternion()
+  const bladePivot = new THREE.Vector3()
   const angles = new THREE.Euler(0, 0, 0, 'ZYX')
   const release = 1 - smoothstep(growth, .01, .62)
   const expandX = 1 + release * (compact ? .62 : .92)
   const expandY = 1 + release * (compact ? .57 : .81)
   for (const shard of stage.shards) {
-    const { mesh, center, side, start, spin, inverse, uniforms, bounds, volume, rotated, whole, seal, drift } = shard
+    const { mesh, center, side, layer, start, spin, inverse, uniforms, bounds, volume, rotated, whole, seal, drift } = shard
     const merge = smoothstep(growth, seal - .036, seal)
     shard.weight = whole ? merge : 1 - merge
     mesh.visible = shard.weight > 0
     if (!mesh.visible) continue
     uniforms.uMerge.value = whole ? merge : -merge
 
-    const spread = whole ? 0 : 1 - smoothstep(growth, shard.settle, seal - .032)
+    const settleStart = continuous ? Math.min(seal - .14, shard.settle + .075) : shard.settle
+    const spread = whole ? 0 : 1 - smoothstep(growth, settleStart, seal - .032)
     // The missing leading edges remain outside their cuts until the final repair.
-    const separation = drift ? smoothstep(growth, .26, .60) * (1 - smoothstep(growth, side < 0 ? .89 : .915, seal - .02)) : 0
+    const breakAway = continuous ? 1 - smoothstep(growth, .20, .49) : smoothstep(growth, .26, .60)
+    const separation = drift ? breakAway * (1 - smoothstep(growth, side < 0 ? .89 : .915, seal - .02)) : 0
     const sweep = side < 0 ? 1 : .80
     turn.setFromEuler(angles.set(
       lerp(.40, .21, open),
@@ -348,16 +362,18 @@ export function poseGlass(stage, { x, y, size, growth, open, compact, width, hei
       side * lerp(.015, .22, open),
     ))
     tilt.setFromEuler(angles.set(spin.x * spread, spin.y * spread, spin.z * spread))
+    const spacingX = continuous ? 1 + spread * 1.04 : whole ? 1 : lerp(expandX, 1, merge)
+    const spacingY = continuous ? 1 + spread * .75 : whole ? 1 : lerp(expandY, 1, merge)
     let scale = 1
     let movement = 0
     if (!whole) {
       // Constrain each moving fragment to its own cell while it rotates.
       for (const [index, vertex] of volume.vertices.entries()) rotated[index].copy(vertex).applyQuaternion(tilt)
-      scale = lerp(1, .38, spread)
+      scale = lerp(1, continuous ? .52 : .38, spread)
       movement = spread
       for (const { normal, limit } of bounds) {
-        const nx = normal.x / expandX
-        const ny = normal.y / expandY
+        const nx = normal.x / (continuous ? spacingX : expandX)
+        const ny = normal.y / (continuous ? spacingY : expandY)
         const outward = rotated.reduce((maximum, vertex) => Math.max(maximum, vertex.x * nx + vertex.y * ny), .0001)
         scale = Math.min(scale, limit / outward)
         const wind = start.x * nx + start.y * ny
@@ -365,19 +381,26 @@ export function poseGlass(stage, { x, y, size, growth, open, compact, width, hei
       }
     }
     // Intact panes and their fragments agree on position and share one optical mask during closure.
-    const spacingX = whole ? 1 : lerp(expandX, 1, merge)
-    const spacingY = whole ? 1 : lerp(expandY, 1, merge)
     mesh.position.set(
       side * center.x * spacingX + start.x * movement,
       center.y * spacingY + start.y * movement,
-      shard.layer * -.022 + start.z * spread,
+      layer * -.022 + start.z * spread,
     )
     if (drift) mesh.position.addScaledVector(drift, separation * (compact ? .94 : 1))
+    if (continuous) {
+      const pivot = bladeCenters[layer]
+      const [pitch, yaw, roll] = bladeTilts[layer]
+      bladeTurn.setFromEuler(angles.set(pitch, yaw * side, roll * side))
+      bladePivot.set(pivot.x * side, pivot.y, layer * -.022)
+      mesh.position.sub(bladePivot).applyQuaternion(bladeTurn).add(bladePivot)
+    }
     mesh.position.applyQuaternion(turn).multiplyScalar(size * sweep)
     mesh.position.x += x + side * size * lerp(.032, .078, open)
     mesh.position.y += y + (side > 0 ? .06 : 0) * size
     mesh.scale.setScalar(size * sweep * scale)
-    mesh.quaternion.copy(turn).multiply(tilt)
+    mesh.quaternion.copy(turn)
+    if (continuous) mesh.quaternion.multiply(bladeTurn)
+    mesh.quaternion.multiply(tilt)
     inverse.copy(mesh.quaternion).invert()
     uniforms.uEye.value.copy(cameraPosition).sub(mesh.position).applyQuaternion(inverse).divideScalar(mesh.scale.x)
     uniforms.uKey.value.copy(light).negate().applyQuaternion(inverse)
